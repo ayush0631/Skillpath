@@ -292,6 +292,23 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
 .goal-dropdown__item-goal { font-weight: 600; }
 .goal-dropdown__item-level { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: capitalize; }
 .goal-dropdown__item-check { color: var(--color-primary); flex-shrink: 0; }
+.goal-dropdown__item-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.goal-dropdown__delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--color-error);
+  opacity: 0.75;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.goal-dropdown__delete:hover { opacity: 1; background: rgba(239, 68, 68, 0.15); }
+
 
 /* --- FORM ELEMENTS --- */
 .input-group { display: flex; flex-direction: column; gap: var(--space-2); }
