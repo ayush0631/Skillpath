@@ -14,7 +14,7 @@ const Footer = () => (
             <FiZap style={{ color: 'var(--color-primary)' }} />
             <span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
-          <p style={{ fontSize: 'var(--text-sm)' }}>AI-powered personalized learning for every student. Aligned with UN SDG 4 — Quality Education.</p>
+          <p style={{ fontSize: 'var(--text-sm)' }}>AI-powered personalized learning for every student.</p>
         </div>
         <div>
           <h4 style={{ marginBottom: 'var(--space-4)', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Platform</h4>
@@ -34,7 +34,7 @@ const Footer = () => (
         </div>
       </div>
       <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 'var(--space-6)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
-        <p style={{ fontSize: 'var(--text-sm)' }}>© 2025 SkillPath AI. Built with ❤️ for SDG 4.</p>
+        <p style={{ fontSize: 'var(--text-sm)' }}>© 2026 SkillPath AI. Built with ❤️</p>
         <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
           <a href="#" style={{ color: 'var(--color-text-secondary)', fontSize: '1.2rem', transition: 'var(--transition)' }}><FiGithub /></a>
           <a href="#" style={{ color: 'var(--color-text-secondary)', fontSize: '1.2rem', transition: 'var(--transition)' }}><FiTwitter /></a>
