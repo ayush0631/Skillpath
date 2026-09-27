@@ -1,5 +1,6 @@
 import Roadmap from '../models/Roadmap.js';
 import Progress from '../models/Progress.js';
+import Profile from '../models/Profile.js';
 import { generateRoadmapWithAI } from '../services/aiService.js';
 
 // @desc    Get user's most recently created roadmap (kept for backward compatibility)
@@ -78,4 +79,22 @@ export const regenerateRoadmap = async (req, res) => {
   }
 
   res.json({ roadmap, progress });
+};
+
+
+export const deleteRoadmap = async (req, res) => {
+  const roadmap = await Roadmap.findOne({ _id: req.params.id, user: req.user._id });
+
+  if (!roadmap) {
+    res.status(404);
+    throw new Error('Roadmap not found');
+  }
+
+  await Promise.all([
+    Progress.deleteMany({ user: req.user._id, roadmap: roadmap._id }),
+    Profile.deleteOne({ _id: roadmap.profile, user: req.user._id }),
+    Roadmap.deleteOne({ _id: roadmap._id }),
+  ]);
+
+  res.json({ message: 'Goal deleted', roadmapId: roadmap._id });
 };
