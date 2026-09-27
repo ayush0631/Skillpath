@@ -1,12 +1,17 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { FiPlus, FiTarget, FiChevronDown, FiCheck } from 'react-icons/fi'
+import { FiPlus, FiTarget, FiChevronDown, FiCheck, FiTrash2 } from 'react-icons/fi'
 import { useGoal } from '../../context/GoalContext'
+import Modal from '../ui/Modal'
+import Button from '../ui/Button'
+import toast from 'react-hot-toast'
 
 const GoalSwitcher = () => {
-  const { roadmaps, activeRoadmapId, activeRoadmap, setActiveGoal, isLoading } = useGoal()
+  const { roadmaps, activeRoadmapId, activeRoadmap, setActiveGoal, deleteGoal, isLoading } = useGoal()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
+  const [goalToDelete, setGoalToDelete] = useState(null) // holds the roadmap object pending confirmation
+  const [deleting, setDeleting] = useState(false)
   const wrapperRef = useRef(null)
 
   useEffect(() => {
@@ -18,6 +23,26 @@ const GoalSwitcher = () => {
   }, [])
 
   if (isLoading || roadmaps.length === 0) return null
+
+  const handleDeleteClick = (e, roadmap) => {
+    e.stopPropagation() // don't also select the goal
+    setGoalToDelete(roadmap)
+  }
+
+  const handleConfirmDelete = async () => {
+    if (!goalToDelete) return
+    setDeleting(true)
+    try {
+      await deleteGoal(goalToDelete._id)
+      toast.success(`"${goalToDelete.goal}" was deleted`)
+      setGoalToDelete(null)
+      setOpen(false)
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete goal')
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   return (
     <div className="goal-switcher">
@@ -33,9 +58,10 @@ const GoalSwitcher = () => {
         {open && (
           <div className="goal-dropdown__menu">
             {roadmaps.map(r => (
-              <button
+              <div
                 key={r._id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 className={`goal-dropdown__item ${r._id === activeRoadmapId ? 'goal-dropdown__item--active' : ''}`}
                 onClick={() => { setActiveGoal(r._id); setOpen(false) }}
               >
@@ -43,8 +69,18 @@ const GoalSwitcher = () => {
                   <span className="goal-dropdown__item-goal">{r.goal}</span>
                   <span className="goal-dropdown__item-level">{r.level}</span>
                 </span>
-                {r._id === activeRoadmapId && <FiCheck className="goal-dropdown__item-check" />}
-              </button>
+                <span className="goal-dropdown__item-actions">
+                  {r._id === activeRoadmapId && <FiCheck className="goal-dropdown__item-check" />}
+                  <button
+                    type="button"
+                    className="goal-dropdown__delete"
+                    title="Delete this goal"
+                    onClick={(e) => handleDeleteClick(e, r)}
+                  >
+                    <FiTrash2 />
+                  </button>
+                </span>
+              </div>
             ))}
           </div>
         )}
@@ -57,6 +93,19 @@ const GoalSwitcher = () => {
       >
         <FiPlus /> Add New Goal
       </button>
+
+      <Modal isOpen={!!goalToDelete} onClose={() => setGoalToDelete(null)} title="Delete this goal?" maxWidth={420}>
+        <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.6, marginBottom: 'var(--space-6)' }}>
+          This will permanently delete <strong style={{ color: 'var(--color-text)' }}>"{goalToDelete?.goal}"</strong>, along
+          with its entire roadmap and progress. This can't be undone.
+        </p>
+        <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'flex-end' }}>
+          <Button variant="secondary" onClick={() => setGoalToDelete(null)} disabled={deleting}>No, keep it</Button>
+          <Button variant="danger" onClick={handleConfirmDelete} disabled={deleting}>
+            {deleting ? 'Deleting...' : 'Yes, delete'}
+          </Button>
+        </div>
+      </Modal>
     </div>
   )
 }
