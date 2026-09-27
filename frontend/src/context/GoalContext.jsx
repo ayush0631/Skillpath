@@ -45,12 +45,28 @@ export const GoalProvider = ({ children }) => {
   const setActiveGoal = useCallback((roadmapId) => {
     setActiveRoadmapId(roadmapId)
     if (user && roadmapId) localStorage.setItem(storageKey(user._id), roadmapId)
-  }, [user])
+  }, [user]);
+
+  const deleteGoal = useCallback(async (roadmapId) => {
+    await api.delete(`/roadmaps/${roadmapId}`)
+
+    const remaining = roadmaps.filter(r => r._id !== roadmapId)
+    setRoadmaps(remaining)
+
+    if (roadmapId === activeRoadmapId) {
+      const nextId = remaining[0]?._id || null
+      setActiveRoadmapId(nextId)
+      if (user) {
+        if (nextId) localStorage.setItem(storageKey(user._id), nextId)
+        else localStorage.removeItem(storageKey(user._id))
+      }
+    }
+  }, [roadmaps, activeRoadmapId, user]);
 
   const activeRoadmap = roadmaps.find(r => r._id === activeRoadmapId) || null
 
   return (
-    <GoalContext.Provider value={{ roadmaps, activeRoadmapId, activeRoadmap, setActiveGoal, isLoading, refetch: fetchRoadmaps }}>
+    <GoalContext.Provider value={{ roadmaps, activeRoadmapId, activeRoadmap, setActiveGoal, deleteGoal, isLoading, refetch: fetchRoadmaps }}>
       {children}
     </GoalContext.Provider>
   )
