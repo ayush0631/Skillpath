@@ -22,7 +22,7 @@ const GoalSwitcher = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  if (isLoading || roadmaps.length === 0) return null
+  if (isLoading) return null
 
   const handleDeleteClick = (e, roadmap) => {
     e.stopPropagation() // don't also select the goal
@@ -48,43 +48,49 @@ const GoalSwitcher = () => {
     <div className="goal-switcher">
       <FiTarget className="goal-switcher__icon" />
 
-      <div className="goal-dropdown" ref={wrapperRef}>
-        <button type="button" className="goal-dropdown__trigger" onClick={() => setOpen(o => !o)}>
-          <span className="goal-dropdown__trigger-text">{activeRoadmap?.goal || 'Select a goal'}</span>
-          {activeRoadmap && <span className="goal-dropdown__level">{activeRoadmap.level}</span>}
-          <FiChevronDown className={`goal-dropdown__chevron ${open ? 'goal-dropdown__chevron--open' : ''}`} />
-        </button>
+      {roadmaps.length > 0 && (
+        <div className="goal-dropdown" ref={wrapperRef}>
+          <button type="button" className="goal-dropdown__trigger" onClick={() => setOpen(o => !o)}>
+            <span className="goal-dropdown__trigger-text">{activeRoadmap?.goal || 'Select a goal'}</span>
+            {activeRoadmap && <span className="goal-dropdown__level">{activeRoadmap.level}</span>}
+            <FiChevronDown className={`goal-dropdown__chevron ${open ? 'goal-dropdown__chevron--open' : ''}`} />
+          </button>
 
-        {open && (
-          <div className="goal-dropdown__menu">
-            {roadmaps.map(r => (
-              <div
-                key={r._id}
-                role="button"
-                tabIndex={0}
-                className={`goal-dropdown__item ${r._id === activeRoadmapId ? 'goal-dropdown__item--active' : ''}`}
-                onClick={() => { setActiveGoal(r._id); setOpen(false) }}
-              >
-                <span className="goal-dropdown__item-text">
-                  <span className="goal-dropdown__item-goal">{r.goal}</span>
-                  <span className="goal-dropdown__item-level">{r.level}</span>
-                </span>
-                <span className="goal-dropdown__item-actions">
-                  {r._id === activeRoadmapId && <FiCheck className="goal-dropdown__item-check" />}
-                  <button
-                    type="button"
-                    className="goal-dropdown__delete"
-                    title="Delete this goal"
-                    onClick={(e) => handleDeleteClick(e, r)}
-                  >
-                    <FiTrash2 />
-                  </button>
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+          {open && (
+            <div className="goal-dropdown__menu">
+              {roadmaps.map(r => (
+                <div
+                  key={r._id}
+                  role="button"
+                  tabIndex={0}
+                  className={`goal-dropdown__item ${r._id === activeRoadmapId ? 'goal-dropdown__item--active' : ''}`}
+                  onClick={() => { setActiveGoal(r._id); setOpen(false) }}
+                >
+                  <span className="goal-dropdown__item-text">
+                    <span className="goal-dropdown__item-goal">{r.goal}</span>
+                    <span className="goal-dropdown__item-level">{r.level}</span>
+                  </span>
+                  <span className="goal-dropdown__item-actions">
+                    {r._id === activeRoadmapId && <FiCheck className="goal-dropdown__item-check" />}
+                    <button
+                      type="button"
+                      className="goal-dropdown__delete"
+                      title="Delete this goal"
+                      onClick={(e) => handleDeleteClick(e, r)}
+                    >
+                      <FiTrash2 />
+                    </button>
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {roadmaps.length === 0 && (
+        <span className="goal-switcher__empty-text">No goals yet</span>
+      )}
 
       <button
         onClick={() => navigate('/onboarding')}
