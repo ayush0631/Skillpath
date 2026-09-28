@@ -29,6 +29,6 @@ const CTABanner = () => (
       </div>
     </div>
   </section>
-);
+)
 
 export default CTABanner
