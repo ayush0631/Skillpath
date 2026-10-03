@@ -26,8 +26,7 @@ const RoadmapPage = () => {
     }
   }, [routeRoadmapId]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const effectiveRoadmapId = routeRoadmapId || activeRoadmapId
-  const { roadmap, progress, isLoading, markStep, regenerate, getLesson, getQuiz } = useRoadmap(effectiveRoadmapId)
+  const { roadmap, progress, isLoading, markStep, regenerate, getLesson, getQuiz } = useRoadmap(activeRoadmapId)
   const [updating, setUpdating] = useState(null)
   const [regen, setRegen] = useState(false)
   
