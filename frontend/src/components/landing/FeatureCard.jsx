@@ -11,6 +11,6 @@ const FeatureCard = ({ icon, title, description, color = 'var(--color-primary)' 
     <h3 style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-3)' }}>{title}</h3>
     <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.7 }}>{description}</p>
   </div>
-)
+);
 
 export default FeatureCard
