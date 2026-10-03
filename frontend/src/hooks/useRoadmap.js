@@ -23,6 +23,8 @@ const useRoadmap = (roadmapId) => {
       setProgress(progressRes.data.progress)
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to load roadmap')
+      setRoadmap(null)
+      setProgress(null)
     } finally {
       setIsLoading(false)
     }
