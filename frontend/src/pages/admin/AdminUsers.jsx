@@ -26,7 +26,7 @@ const AdminUsers = () => {
       setUsers(prev => prev.map(u => u._id === userId ? { ...u, isActive: !currentActive } : u))
       toast.success(`User ${!currentActive ? 'activated' : 'deactivated'}`)
     } catch {
-      toast.error('Failed to update user')
+      toast.error(err.response?.data?.message || 'Failed to update user')
     } finally {
       setToggling(null)
     }
