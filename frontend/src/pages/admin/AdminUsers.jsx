@@ -19,7 +19,11 @@ const AdminUsers = () => {
   }
   useEffect(load, [])
 
-  const handleToggle = async (userId, currentActive) => {
+  const handleToggle = async (userId, currentActive, role) => {
+    if (role === 'admin') {
+      toast.error('Admin accounts cannot be deactivated')
+      return
+    }
     setToggling(userId)
     try {
       await api.put(`/admin/users/${userId}`, { isActive: !currentActive })
@@ -63,7 +67,7 @@ const AdminUsers = () => {
                     <td><Badge variant={u.isActive ? 'success' : 'error'}>{u.isActive ? 'Active' : 'Inactive'}</Badge></td>
                     <td>
                       <button
-                        onClick={() => handleToggle(u._id, u.isActive)}
+                        onClick={() => handleToggle(u._id, u.isActive, u.role)}
                         disabled={toggling === u._id}
                         style={{ background: 'none', border: 'none', cursor: 'pointer', color: u.isActive ? 'var(--color-success)' : 'var(--color-text-muted)', fontSize: '1.5rem', transition: 'var(--transition)' }}
                         title={u.isActive ? 'Deactivate' : 'Activate'}
