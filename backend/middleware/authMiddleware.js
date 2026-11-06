@@ -12,10 +12,18 @@ const protect = async (req, res, next) => {
         res.status(401);
         throw new Error('Not authorized, user not found');
       }
+      if (req.user.isActive === false) {
+        res.status(401);
+        throw new Error('Not authorized, account is deactivated');
+      }
       next();
     } catch (error) {
-      res.status(401);
-      throw new Error('Not authorized, token failed');
+      const isJwtError = ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(error.name);
+      if (isJwtError) {
+        res.status(401);
+        throw new Error('Not authorized, token failed');
+      }
+      throw error;
     }
   } else {
     res.status(401);
