@@ -37,7 +37,7 @@ export const registerUser = async (req, res) => {
   });
 
   if (user) {
-    generateToken(res, user._id);
+    generateToken(res, user._id, user.tokenVersion);
     res.status(201).json({
       user: {
         _id: user._id,
@@ -66,7 +66,7 @@ export const loginUser = async (req, res) => {
   }
 
   if (user && (await user.matchPassword(password))) {
-    generateToken(res, user._id);
+    generateToken(res, user._id, user.tokenVersion);
     res.json({
       user: {
         _id: user._id,
