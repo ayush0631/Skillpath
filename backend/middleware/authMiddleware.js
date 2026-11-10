@@ -16,6 +16,10 @@ const protect = async (req, res, next) => {
         res.status(401);
         throw new Error('Not authorized, account is deactivated');
       }
+      if ((decoded.tokenVersion ?? 0) !== (req.user.tokenVersion ?? 0)) {
+        res.status(401);
+        throw new Error('Not authorized, session expired');
+      }
       next();
     } catch (error) {
       const isJwtError = ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(error.name);
