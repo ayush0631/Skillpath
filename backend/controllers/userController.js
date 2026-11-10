@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import generateToken from '../utils/generateToken.js';
 
 // @desc    Update user profile
 // @route   PUT /api/users/profile
@@ -35,7 +36,9 @@ export const updatePassword = async (req, res) => {
 
   if (user && (await user.matchPassword(currentPassword))) {
     user.password = newPassword;
+    user.tokenVersion += 1;
     await user.save();
+    generateToken(res, user._id, user.tokenVersion);
     res.json({ message: 'Password updated successfully' });
   } else {
     res.status(401);
