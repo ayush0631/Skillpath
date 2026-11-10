@@ -3,6 +3,9 @@ export const isValidEmail = (email) => {
   return re.test(email);
 };
 
-export const isValidPassword = (password) => {
-  return password.length >= 6;
-};
+export const normalizeEmail = (email) => email.trim().toLowerCase();
+
+export const isValidPassword = (password) =>
+  typeof password === 'string' &&
+  password.length >= 8 &&
+  Buffer.byteLength(password, 'utf8') <= 72;
