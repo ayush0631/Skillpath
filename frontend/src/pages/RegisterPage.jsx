@@ -21,7 +21,7 @@ const RegisterPage = () => {
     if (!form.name.trim()) e.name = 'Name is required'
     if (!form.email) e.email = 'Email is required'
     else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = 'Invalid email'
-    if (!form.password || form.password.length < 6) e.password = 'Password must be at least 6 characters'
+    if (!form.password || form.password.length < 8) e.password = 'Password must be at least 8 characters'
     if (form.password !== form.confirm) e.confirm = 'Passwords do not match'
     return e
   }
@@ -67,7 +67,7 @@ const RegisterPage = () => {
             <label htmlFor="password" className="input-label">Password <span style={{ color: 'var(--color-error)' }}>*</span></label>
             <div style={{ position: 'relative' }}>
               <input id="password" type={showPass ? 'text' : 'password'} value={form.password} onChange={set('password')}
-                placeholder="Min 6 characters" className={`input-field ${errors.password ? 'input-field--error' : ''}`} style={{ paddingRight: 44 }} />
+                placeholder="Min 8 characters" className={`input-field ${errors.password ? 'input-field--error' : ''}`} style={{ paddingRight: 44 }} />
               <button type="button" onClick={() => setShowPass(!showPass)} style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: '1.1rem' }}>
                 {showPass ? <FiEyeOff /> : <FiEye />}
               </button>
