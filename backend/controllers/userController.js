@@ -1,5 +1,6 @@
 import User from '../models/User.js';
 import generateToken from '../utils/generateToken.js';
+import { isValidPassword } from '../utils/validators.js';
 
 // @desc    Update user profile
 // @route   PUT /api/users/profile
@@ -32,6 +33,15 @@ export const updateUserProfile = async (req, res) => {
 // @access  Private
 export const updatePassword = async (req, res) => {
   const { currentPassword, newPassword } = req.body;
+  if (typeof currentPassword !== 'string' || typeof newPassword !== 'string') {
+      res.status(400);
+      throw new Error('Please provide current and new password');
+  }
+
+  if (!isValidPassword(newPassword)) {
+      res.status(400);
+      throw new Error('Password must be between 8 and 72 characters');
+  }
   const user = await User.findById(req.user._id);
 
   if (user && (await user.matchPassword(currentPassword))) {
