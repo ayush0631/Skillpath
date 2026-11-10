@@ -36,7 +36,7 @@ const ProfilePage = () => {
 
   const handleChangePassword = async (e) => {
     e.preventDefault()
-    if (passForm.newPassword.length < 6) { toast.error('New password must be at least 6 characters'); return }
+    if (passForm.newPassword.length < 8) { toast.error('New password must be at least 8 characters'); return }
     if (passForm.newPassword !== passForm.confirm) { toast.error('Passwords do not match'); return }
     setIsChangingPass(true)
     try {
@@ -96,7 +96,7 @@ const ProfilePage = () => {
           </h3>
           <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
             <InputField label="Current Password" id="curr-pass" type="password" value={passForm.currentPassword} onChange={setP('currentPassword')} placeholder="Enter current password" required />
-            <InputField label="New Password" id="new-pass" type="password" value={passForm.newPassword} onChange={setP('newPassword')} placeholder="Min 6 characters" required />
+            <InputField label="New Password" id="new-pass" type="password" value={passForm.newPassword} onChange={setP('newPassword')} placeholder="Min 8 characters" required />
             <InputField label="Confirm New Password" id="confirm-pass" type="password" value={passForm.confirm} onChange={setP('confirm')} placeholder="Repeat new password" required />
             <Button type="submit" variant="secondary" isLoading={isChangingPass} style={{ alignSelf: 'flex-start' }}>
               Update Password
