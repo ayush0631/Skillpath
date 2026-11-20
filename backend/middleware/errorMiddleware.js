@@ -14,9 +14,28 @@ const errorHandler = (err, req, res, next) => {
     statusCode = 404;
   }
 
+  // Handle Mongoose schema validation errors
+  if (err.name === 'ValidationError' && err.errors) {
+    message = Object.values(err.errors).map((e) => e.message).join(', ');
+    statusCode = 400;
+  }
+
+  // Handle MongoDB duplicate key errors
+  if (err.code === 11000) {
+    const field = Object.keys(err.keyValue || {})[0] || 'value';
+    message = `${field} already exists`;
+    statusCode = 400;
+  }
+
+  // Handle JWT errors
+  if (['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(err.name)) {
+    message = 'Not authorized, token failed';
+    statusCode = 401;
+  }
+
   res.status(statusCode).json({
     message,
-    stack: process.env.NODE_ENV === 'production' ? null : err.stack
+    stack: process.env.NODE_ENV === 'development' ? err.stack : null
   });
 };
 

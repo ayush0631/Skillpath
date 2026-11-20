@@ -1,5 +1,5 @@
 import User from '../models/User.js';
-import generateToken from '../utils/generateToken.js';
+import generateToken, { cookieOptions } from '../utils/generateToken.js';
 import { isValidEmail, isValidPassword, normalizeEmail } from '../utils/validators.js';
 
 // @desc    Register a new user
@@ -96,10 +96,7 @@ export const loginUser = async (req, res) => {
 // @route   POST /api/auth/logout
 // @access  Public
 export const logoutUser = (req, res) => {
-  res.cookie('jwt', '', {
-    httpOnly: true,
-    expires: new Date(0)
-  });
+  res.clearCookie('jwt', cookieOptions());
   res.status(200).json({ message: 'Logged out successfully' });
 };
 
