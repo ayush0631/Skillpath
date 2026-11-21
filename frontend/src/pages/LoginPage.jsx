@@ -79,6 +79,9 @@ const LoginPage = () => {
             </div>
             {errors.password && <span className="input-error-msg">{errors.password}</span>}
           </div>
+          <div style={{ textAlign: 'right' }}>
+            <Link to="/forgot-password" style={{ fontSize: 'var(--text-sm)' }}>Forgot password?</Link>
+          </div>
           <Button type="submit" variant="primary" isLoading={isLoading} className="btn--full">
             Sign In
           </Button>
