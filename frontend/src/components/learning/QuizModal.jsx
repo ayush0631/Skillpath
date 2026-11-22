@@ -9,7 +9,20 @@ const QuizModal = ({ isOpen, onClose, topic, quiz, onPass }) => {
   const [score, setScore] = useState(0)
   const [showResult, setShowResult] = useState(false)
 
-  if (!isOpen) return null
+  const resetState = () => {
+    setCurrentStep(0)
+    setSelectedOption(null)
+    setIsAnswered(false)
+    setScore(0)
+    setShowResult(false)
+  }
+
+  const handleClose = () => {
+    resetState()
+    onClose()
+  }
+
+  if (!isOpen || !quiz?.length) return null
 
   const currentQuestion = quiz[currentStep]
 
@@ -36,26 +49,17 @@ const QuizModal = ({ isOpen, onClose, topic, quiz, onPass }) => {
   }
 
   const handleFinish = () => {
-    if (score >= quiz.length * 0.6) {
-      onPass()
-    }
-    onClose()
-    // Reset state for next time
-    setTimeout(() => {
-      setCurrentStep(0)
-      setSelectedOption(null)
-      setIsAnswered(false)
-      setScore(0)
-      setShowResult(false)
-    }, 300)
+    const passed = score >= quiz.length * 0.6
+    if (passed) onPass()
+    handleClose()
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={handleClose}>
       <div className="modal-box animate-fade-up" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <h2 className="modal-title">{showResult ? 'Quiz Results' : `Quiz: ${topic}`}</h2>
-          <button className="modal-close" onClick={onClose}><FiX /></button>
+          <button className="modal-close" onClick={handleClose}><FiX /></button>
         </div>
 
         {!showResult ? (
