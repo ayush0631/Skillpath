@@ -5,6 +5,25 @@ import User from '../models/User.js';
 import generateToken, { cookieOptions } from '../utils/generateToken.js';
 import { isValidEmail, isValidPassword, normalizeEmail } from '../utils/validators.js';
 
+const sendVerificationEmail = async (user) => {
+  try {
+    const token = crypto.randomBytes(32).toString('hex');
+    user.emailVerificationToken = crypto.createHash('sha256').update(token).digest('hex');
+    user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    await user.save();
+
+    const url = `${process.env.CLIENT_URL || 'http://localhost:5173'}/verify-email/${token}`;
+    await sendEmail({
+      to: user.email,
+      subject: 'Verify your SkillPath AI email',
+      text: `Confirm your email to activate your account (valid for 24 hours):\n${url}\n\nIf you didn't sign up, ignore this email.`,
+      html: `<p>Confirm your email to activate your account (valid for 24 hours):</p><p><a href="${url}">Verify email</a></p><p>If you didn't sign up, ignore this email.</p>`
+    });
+  } catch (err) {
+    console.error('Verification email failed:', err.message);
+  }
+};
+
 // @desc    Register a new user
 // @route   POST /api/auth/register
 // @access  Public
@@ -46,20 +65,11 @@ export const registerUser = async (req, res) => {
     password
   });
 
-  if (user) {
-    generateToken(res, user._id, user.tokenVersion);
-    res.status(201).json({
-      user: {
-        _id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role
-      }
-    });
-  } else {
-    res.status(400);
-    throw new Error('Invalid user data');
-  }
+  await sendVerificationEmail(user);
+
+  res.status(201).json({
+    message: 'Account created. Please check your email to verify your account.'
+  });
 };
 
 // @desc    Auth user & get token
@@ -80,6 +90,10 @@ export const loginUser = async (req, res) => {
   }
 
   if (user && (await user.matchPassword(password))) {
+    if (!user.emailVerified) {
+      res.status(403);
+      throw new Error('Please verify your email before signing in');
+    }
     generateToken(res, user._id, user.tokenVersion);
     res.json({
       user: {
@@ -180,8 +194,51 @@ export const resetPassword = async (req, res) => {
   user.password = password;
   user.passwordResetToken = undefined;
   user.passwordResetExpires = undefined;
-  user.tokenVersion += 1; // signs out all existing sessions
+  user.tokenVersion += 1;
+  user.emailVerified = true;
   await user.save();
 
   res.json({ message: 'Password reset successful. Please sign in.' });
+};
+
+// @route   POST /api/auth/verify-email/:token
+// @access  Public
+export const verifyEmail = async (req, res) => {
+  const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
+
+  const user = await User.findOne({
+    emailVerificationToken: hashedToken,
+    emailVerificationExpires: { $gt: new Date() }
+  });
+
+  if (!user) {
+    res.status(400);
+    throw new Error('Verification link is invalid or has expired');
+  }
+
+  user.emailVerified = true;
+  user.emailVerificationToken = undefined;
+  user.emailVerificationExpires = undefined;
+  await user.save();
+
+  res.json({ message: 'Email verified. You can now sign in.' });
+};
+
+// @route   POST /api/auth/resend-verification
+// @access  Public
+export const resendVerification = async (req, res) => {
+  const { email } = req.body;
+
+  if (typeof email !== 'string') {
+    res.status(400);
+    throw new Error('Please provide your email');
+  }
+
+  const user = await User.findOne({ email: normalizeEmail(email) });
+
+  res.json({ message: 'If that account exists and is not verified, a new link has been sent.' });
+
+  if (user && user.isActive && !user.emailVerified) {
+    await sendVerificationEmail(user);
+  }
 };
