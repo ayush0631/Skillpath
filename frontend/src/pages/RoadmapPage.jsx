@@ -32,7 +32,7 @@ const RoadmapPage = () => {
   
   // Learning states
   const [lessonData, setLessonData] = useState({ open: false, topic: '', content: '', loading: false })
-  const [quizData, setQuizData] = useState({ open: false, topic: '', content: null, loading: false })
+  const [quizData, setQuizData] = useState({ open: false, topic: '', stepNumber: null, content: null, loading: false })
 
   const handleToggle = async (stepNumber, currentCompleted) => {
     setUpdating(stepNumber)
@@ -71,13 +71,26 @@ const RoadmapPage = () => {
   }
 
   const handleQuiz = async (step) => {
-    setQuizData({ open: true, topic: step.title, content: null, loading: true })
+    setQuizData({ open: true, topic: step.title, stepNumber: step.stepNumber, content: null, loading: true })
     try {
       const content = await getQuiz(step.title, step.description)
+      if (!Array.isArray(content) || content.length === 0) throw new Error('Empty quiz')
       setQuizData(prev => ({ ...prev, content, loading: false }))
     } catch {
       toast.error('Failed to generate quiz')
       setQuizData(prev => ({ ...prev, open: false, loading: false }))
+    }
+  }
+
+    const handleQuizPass = async () => {
+    setUpdating(quizData.stepNumber)
+    try {
+      await markStep(quizData.stepNumber, true)
+      toast.success('✅ Step completed!')
+    } catch {
+      toast.error('Failed to update step')
+    } finally {
+      setUpdating(null)
     }
   }
 
@@ -183,7 +196,7 @@ const RoadmapPage = () => {
           onClose={() => setQuizData(prev => ({ ...prev, open: false }))} 
           topic={quizData.topic} 
           quiz={quizData.content || []} 
-          onPass={() => handleToggle(roadmap.steps.find(s => s.title === quizData.topic).stepNumber, false)}
+          onPass={handleQuizPass}
         />
       </div>
     </DashboardLayout>
