@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import InputField from '../components/ui/InputField'
 import Button from '../components/ui/Button'
 import toast from 'react-hot-toast'
+import api from '../utils/axios'
 
 const LoginPage = () => {
   const navigate = useNavigate()
@@ -13,6 +14,7 @@ const LoginPage = () => {
   const [errors, setErrors] = useState({})
   const [isLoading, setIsLoading] = useState(false)
   const [showPass, setShowPass] = useState(false)
+  const [needsVerification, setNeedsVerification] = useState(false)
 
   const validate = () => {
     const e = {}
@@ -35,8 +37,18 @@ const LoginPage = () => {
       const msg = err.response?.data?.message || 'Login failed'
       toast.error(msg)
       setErrors({ general: msg })
+      setNeedsVerification(err.response?.status === 403)
     } finally {
       setIsLoading(false)
+    }
+  }
+
+  const handleResend = async () => {
+    try {
+      await api.post('/auth/resend-verification', { email: form.email })
+      toast.success('If your account needs verification, a new link has been sent.')
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not resend email')
     }
   }
 
@@ -56,6 +68,12 @@ const LoginPage = () => {
             <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', fontSize: 'var(--text-sm)', color: 'var(--color-error)' }}>
               {errors.general}
             </div>
+          )}
+          {needsVerification && (
+            <button type="button" onClick={handleResend}
+              style={{ background: 'none', border: 'none', color: 'inherit', textDecoration: 'underline', cursor: 'pointer', textAlign: 'left', padding: 0, fontSize: 'var(--text-sm)' }}>
+              Resend verification email
+            </button>
           )}
           <InputField
             label="Email" id="email" type="email"
