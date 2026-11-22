@@ -178,6 +178,14 @@ export const generateStepLesson = async (topic, description) => {
   }
 };
 
+const isValidQuizQuestion = (q) =>
+  !!q &&
+  typeof q.question === 'string' && q.question.trim().length > 0 &&
+  Array.isArray(q.options) && q.options.length >= 2 &&
+  q.options.every((o) => typeof o === 'string') &&
+  Number.isInteger(q.correctIndex) &&
+  q.correctIndex >= 0 && q.correctIndex < q.options.length;
+
 export const generateStepQuiz = async (topic, description) => {
   const groq = getGroq();
   if (!groq) {
@@ -210,7 +218,17 @@ export const generateStepQuiz = async (topic, description) => {
     let content = completion.choices[0]?.message?.content || '[]';
     content = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     
-    return JSON.parse(content);
+    const parsed = JSON.parse(content);
+    const quiz = (Array.isArray(parsed) ? parsed : [])
+      .filter(isValidQuizQuestion)
+      .map((q) => ({
+        question: q.question,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        explanation: typeof q.explanation === 'string' ? q.explanation : ''
+      }));
+
+    return quiz.length > 0 ? quiz : null;
   } catch (error) {
     console.error('Quiz Gen Error:', error.message);
     return null;
