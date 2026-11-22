@@ -33,8 +33,8 @@ const RegisterPage = () => {
     setIsLoading(true)
     try {
       await register(form.name.trim(), form.email, form.password)
-      toast.success('Account created! Let\'s set up your learning path.')
-      navigate('/onboarding')
+      toast.success('Account created! Check your email to verify it, then sign in.', { duration: 6000 })
+      navigate('/login')
     } catch (err) {
       const msg = err.response?.data?.message || 'Registration failed'
       toast.error(msg)
