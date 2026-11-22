@@ -10,6 +10,8 @@ const getGroq = () => {
   return groqInstance;
 };
 
+const getModel = () => process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
 export const generateRoadmapWithAI = async (goal, level, weeklyHours) => {
   const groq = getGroq();
   if (!groq) {
@@ -41,7 +43,7 @@ export const generateRoadmapWithAI = async (goal, level, weeklyHours) => {
   try {
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama-3.3-70b-versatile',
+      model: getModel(),
       temperature: 0.3, // Lower temperature for more consistent JSON
     });
 
@@ -101,7 +103,7 @@ export const generateProjectRecommendations = async (difficulty, goal) => {
   try {
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama-3.3-70b-versatile',
+      model: getModel(),
       temperature: 0.5,
     });
 
@@ -133,7 +135,7 @@ export const chatWithAI = async (messages) => {
   try {
     const completion = await groq.chat.completions.create({
       messages: formattedMessages,
-      model: 'llama-3.3-70b-versatile',
+      model: getModel(),
       temperature: 0.7,
       max_tokens: 1024,
     });
@@ -167,7 +169,7 @@ export const generateStepLesson = async (topic, description) => {
   try {
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama-3.3-70b-versatile',
+      model: getModel(),
       temperature: 0.5,
     });
 
@@ -211,7 +213,7 @@ export const generateStepQuiz = async (topic, description) => {
   try {
     const completion = await groq.chat.completions.create({
       messages: [{ role: 'user', content: prompt }],
-      model: 'llama-3.3-70b-versatile',
+      model: getModel(),
       temperature: 0.3,
     });
 
