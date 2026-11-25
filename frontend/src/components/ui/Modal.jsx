@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { FiX } from 'react-icons/fi'
 
 const Modal = ({ isOpen, onClose, title, children, maxWidth = 520 }) => {
@@ -10,7 +11,7 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 520 }) => {
 
   if (!isOpen) return null
 
-  return (
+  return createPortal(
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-box" style={{ maxWidth }} onClick={e => e.stopPropagation()}>
         <div className="modal-header">
@@ -19,7 +20,8 @@ const Modal = ({ isOpen, onClose, title, children, maxWidth = 520 }) => {
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
