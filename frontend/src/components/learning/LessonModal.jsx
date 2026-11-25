@@ -1,11 +1,19 @@
 import ReactMarkdown from 'react-markdown'
+import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { FiX } from 'react-icons/fi'
 import Button from '../ui/Button'
 
 const LessonModal = ({ isOpen, onClose, topic, lesson }) => {
+  useEffect(() => {
+    if (!isOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previous }
+  }, [isOpen]);
   if (!isOpen) return null
 
-  return (
+  return createPortal(
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-box animate-fade-up" style={{ maxWidth: '700px' }} onClick={e => e.stopPropagation()}>
         <div className="modal-header">
@@ -21,7 +29,8 @@ const LessonModal = ({ isOpen, onClose, topic, lesson }) => {
           <Button variant="primary" onClick={onClose}>Got it!</Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
