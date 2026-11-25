@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { FiX, FiCheckCircle, FiAlertCircle, FiArrowRight } from 'react-icons/fi'
 import Button from '../ui/Button'
 
@@ -21,6 +22,13 @@ const QuizModal = ({ isOpen, onClose, topic, quiz, onPass }) => {
     resetState()
     onClose()
   }
+
+  useEffect(() => {
+    if (!isOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previous }
+  }, [isOpen]);
 
   if (!isOpen || !quiz?.length) return null
 
@@ -54,7 +62,7 @@ const QuizModal = ({ isOpen, onClose, topic, quiz, onPass }) => {
     handleClose()
   }
 
-  return (
+  return createPortal(
     <div className="modal-overlay" onClick={handleClose}>
       <div className="modal-box animate-fade-up" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
@@ -127,7 +135,8 @@ const QuizModal = ({ isOpen, onClose, topic, quiz, onPass }) => {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
