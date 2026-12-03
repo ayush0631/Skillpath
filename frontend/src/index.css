@@ -676,3 +676,83 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
 }
 .quiz-feedback--success { background: rgba(16, 185, 129, 0.1); color: var(--color-success); border: 1px solid rgba(16, 185, 129, 0.2); }
 .quiz-feedback--error { background: rgba(239, 68, 68, 0.1); color: var(--color-error); border: 1px solid rgba(239, 68, 68, 0.2); }
+
+
+/* ============================================
+   RESPONSIVE ENHANCEMENTS
+   ============================================ */
+   html { -webkit-text-size-adjust: 100%; }
+   body { overflow-wrap: break-word; overflow-x: hidden; overflow-x: clip; }
+   
+   /* Use dynamic viewport height so mobile browser toolbars don't cut content off */
+   .dashboard-layout { min-height: 100vh; min-height: 100dvh; }
+   .auth-page { min-height: 100vh; min-height: 100dvh; }
+   .sidebar { height: 100vh; height: 100dvh; }
+   
+   /* Let main content shrink instead of overflowing the screen */
+   .dashboard-main { min-width: 0; }
+   
+   /* Modals never taller than the screen; scroll inside instead */
+   .modal-box {
+     max-height: calc(100vh - 2 * var(--space-4));
+     max-height: calc(100dvh - 2 * var(--space-4));
+     overflow-y: auto;
+   }
+   
+   /* Stat cards: long values (e.g. goal names) wrap instead of overflowing */
+   .stat-card > div:last-child { min-width: 0; }
+   .stat-card__value { overflow-wrap: anywhere; }
+   
+   /* Chat */
+   .chat-container {
+     height: calc(100vh - 80px);
+     height: calc(100dvh - 80px);
+     min-height: 420px;
+     display: flex;
+     flex-direction: column;
+   }
+   .chat-msg { max-width: 80%; }
+   .chat-msg > div:last-child { min-width: 0; }
+   
+   /* Touch devices: comfortable tap targets */
+   @media (pointer: coarse) {
+     .btn { min-height: 44px; }
+     .btn--sm { min-height: 40px; }
+     .sidebar__link { min-height: 44px; }
+     .goal-dropdown__item { min-height: 44px; }
+   }
+   
+   @media (max-width: 1024px) {
+     .chat-container { height: calc(100vh - 190px); height: calc(100dvh - 190px); }
+   }
+   
+   @media (max-width: 768px) {
+     /* 16px inputs stop iOS Safari from zooming the page on focus */
+     input, select, textarea, .chat-input { font-size: 16px; }
+   
+     .container { padding: 0 var(--space-4); }
+     .section { padding: var(--space-12) 0; }
+     .section-subtitle { margin-bottom: var(--space-8); }
+     .page-header__title { font-size: var(--text-2xl); }
+     .card { padding: var(--space-5); }
+     .modal-box { padding: var(--space-5); border-radius: var(--radius-lg); }
+     .empty-state { padding: var(--space-10) var(--space-4); }
+     .stat-card { padding: var(--space-4); }
+     .stat-card__value { font-size: var(--text-2xl); }
+     .table { min-width: 640px; }
+     .chat-msg { max-width: 92%; }
+   
+     /* Goal switcher fills the row */
+     .goal-dropdown { width: 100%; }
+     .goal-dropdown__trigger { width: 100%; min-width: 0; }
+     .goal-dropdown__menu { width: 100%; min-width: 0; }
+   }
+   
+   @media (max-width: 480px) {
+     .btn--lg { padding: 0.875rem 1.25rem; }
+     .roadmap-step { padding: var(--space-4); gap: var(--space-3); }
+     .roadmap-step__number { width: 36px; height: 36px; }
+     .roadmap-step__checkbox { margin-left: 0; width: 100%; }
+     .modal-title { font-size: var(--text-lg); }
+     .quiz-option { padding: var(--space-3); font-size: var(--text-sm); }
+   }
