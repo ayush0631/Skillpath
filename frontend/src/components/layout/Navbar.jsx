@@ -10,7 +10,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${menuOpen ? 'navbar--open' : ''}`}>
       <Link to="/" className="navbar__logo">
         <FiZap className="navbar__logo-icon" />
         <span>SkillPath <span className="gradient-text">AI</span></span>
@@ -40,7 +40,7 @@ const Navbar = () => {
       </div>
 
       <button className="navbar__hamburger" onClick={() => setMenuOpen(!menuOpen)}
-        style={{ display: 'none', background: 'none', border: 'none', color: 'var(--color-text)', fontSize: '1.5rem' }}>
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
         {menuOpen ? <FiX /> : <FiMenu />}
       </button>
     </nav>
