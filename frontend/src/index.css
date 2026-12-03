@@ -595,6 +595,12 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
 .stat-card__value { font-size: var(--text-3xl); font-weight: 800; line-height: 1; margin-bottom: var(--space-1); }
 .stat-card__label { font-size: var(--text-sm); color: var(--color-text-secondary); }
 
+/* --- MOBILE NAV --- */
+.mobile-topbar { display: none; }
+.sidebar-backdrop { display: none; }
+.navbar__hamburger { display: none; background: none; border: none; color: var(--color-text); font-size: 1.5rem; cursor: pointer; }
+
+
 /* --- RESPONSIVE --- */
 @media (max-width: 1024px) {
   .dashboard-main { margin-left: 0; padding: var(--space-4); }
@@ -602,6 +608,12 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
   .sidebar.open { transform: translateX(0); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { transition: transform 0.25s ease, visibility 0.25s; visibility: hidden; max-width: 85vw; }
+  .sidebar.open { visibility: visible; }
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 99; }
+  .mobile-topbar { display: flex; align-items: center; gap: var(--space-3); position: sticky; top: 0; z-index: 90; margin-bottom: var(--space-4); padding: var(--space-2) 0; background: var(--color-bg); }
+  .mobile-topbar__btn { display: flex; background: none; border: none; color: var(--color-text); font-size: 1.5rem; cursor: pointer; }
+  .mobile-topbar__brand { display: flex; align-items: center; gap: var(--space-2); font-weight: 800; font-size: var(--text-lg); }
 }
 @media (max-width: 768px) {
   h1 { font-size: var(--text-4xl); }
@@ -610,6 +622,12 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
   .navbar { padding: var(--space-4); }
   .navbar__links { display: none; }
   .chat-sidebar { display: none; }
+  .navbar { flex-wrap: wrap; }
+  .navbar__hamburger { display: block; order: 2; }
+  .navbar__logo { order: 1; }
+  .navbar__links, .navbar__actions { display: none; width: 100%; }
+  .navbar--open .navbar__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-4) 0 var(--space-2); order: 3; }
+  .navbar--open .navbar__actions { display: flex; padding: var(--space-2) 0; order: 4; }
 }
 @media (max-width: 480px) {
   .auth-card { padding: var(--space-6); }
