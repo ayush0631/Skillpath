@@ -4,7 +4,7 @@ import { FiArrowRight, FiZap } from 'react-icons/fi'
 const HeroSection = () => (
   <section style={{
     minHeight: '90vh', display: 'flex', alignItems: 'center',
-    padding: 'var(--space-20) 0',
+    padding: 'clamp(var(--space-10), 8vw, var(--space-20)) 0',
     background: 'radial-gradient(ellipse at 60% 0%, rgba(108,99,255,0.15) 0%, transparent 60%)',
     position: 'relative', overflow: 'hidden',
   }}>
@@ -12,10 +12,10 @@ const HeroSection = () => (
     <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%)', bottom: -100, left: -100, pointerEvents: 'none' }} />
 
     <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-16)', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--space-12)', alignItems: 'center' }}>
         <div className="animate-fade-up">
 
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: 'var(--space-6)', lineHeight: 1.1 }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginBottom: 'var(--space-6)', lineHeight: 1.1 }}>  
             Learn Smarter with <span className="gradient-text">AI-Powered</span> Roadmaps
           </h1>
 
@@ -49,7 +49,7 @@ const HeroSection = () => (
         {/* Hero visual */}
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div style={{
-            width: 380, height: 380,
+            width: 'min(380px, 100%)', aspectRatio: '1 / 1',
             background: 'radial-gradient(circle at 50% 50%, rgba(108,99,255,0.2) 0%, transparent 70%)',
             borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
             animation: 'float 4s ease-in-out infinite',
@@ -59,7 +59,7 @@ const HeroSection = () => (
               border: '1px solid var(--color-border-strong)',
               borderRadius: 'var(--radius-xl)',
               padding: 'var(--space-6)',
-              width: 300,
+              width: 'min(300px, 80%)',
               boxShadow: '0 20px 60px rgba(0,0,0,0.5), 0 0 40px var(--color-primary-glow)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 'var(--space-4)' }}>

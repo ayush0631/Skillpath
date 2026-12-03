@@ -59,7 +59,7 @@ const ProfilePage = () => {
         </div>
 
         {/* Avatar section */}
-        <div className="card" style={{ marginBottom: 'var(--space-6)', display: 'flex', alignItems: 'center', gap: 'var(--space-6)' }}>
+        <div className="card" style={{ marginBottom: 'var(--space-6)', display: 'flex', alignItems: 'center', gap: 'var(--space-6)', flexWrap: 'wrap' }}>
           <Avatar name={user?.name} size={80} />
           <div>
             <h3 style={{ fontSize: 'var(--text-xl)', marginBottom: 4 }}>{user?.name}</h3>

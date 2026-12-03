@@ -169,7 +169,7 @@ const RoadmapPage = () => {
                     </label>
                   </div>
                   {!done && (
-                    <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-4)' }}>
+                    <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
                       <Button variant="secondary" size="sm" onClick={() => handleLearn(step)} isLoading={lessonData.open && lessonData.topic === step.title && lessonData.loading}>
                         📖 Learn Now
                       </Button>

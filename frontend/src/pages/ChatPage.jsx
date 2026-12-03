@@ -34,8 +34,8 @@ const ChatPage = () => {
 
   return (
     <DashboardLayout>
-      <div style={{ height: 'calc(100vh - 80px)', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ marginBottom: 'var(--space-4)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+      <div className="chat-container">
+        <div style={{ marginBottom: 'var(--space-4)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0, flexWrap: 'wrap', gap: 'var(--space-3)' }}>
           <div>
             <h1 style={{ fontSize: 'var(--text-2xl)', marginBottom: 4 }}>AI Doubt <span className="gradient-text">Assistant</span></h1>
             <p style={{ fontSize: 'var(--text-sm)' }}>Ask anything about your learning journey — available 24/7</p>
@@ -47,7 +47,7 @@ const ChatPage = () => {
           {/* Messages area */}
           <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
             {messages.map((msg, i) => (
-              <div key={i} style={{ display: 'flex', gap: 'var(--space-3)', flexDirection: msg.role === 'user' ? 'row-reverse' : 'row', maxWidth: '80%', alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
+              <div key={i} className="chat-msg" style={{ display: 'flex', gap: 'var(--space-3)', flexDirection: msg.role === 'user' ? 'row-reverse' : 'row', alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary-glow)', border: `2px solid ${msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-sm)', fontWeight: 700, flexShrink: 0, color: msg.role === 'user' ? '#0F0F1A' : 'var(--color-primary-light)' }}>
                   {msg.role === 'user' ? 'U' : '🤖'}
                 </div>

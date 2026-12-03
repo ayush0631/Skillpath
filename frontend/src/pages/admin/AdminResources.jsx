@@ -67,7 +67,7 @@ const AdminResources = () => {
   return (
     <DashboardLayout>
       <div className="animate-fade-up">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-8)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-8)', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
           <div>
             <h1 style={{ fontSize: 'var(--text-3xl)', marginBottom: 'var(--space-2)' }}>Manage <span className="gradient-text">Resources</span></h1>
             <p>Add, edit, and remove learning resources from the library.</p>

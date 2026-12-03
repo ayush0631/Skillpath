@@ -80,14 +80,14 @@ const OnboardingPage = () => {
           <p style={{ color: 'var(--color-text-secondary)' }}>Answer 3 quick questions — our AI will create your personalized roadmap instantly.</p>
         </div>
 
-        <div className="card" style={{ padding: 'var(--space-8)' }}>
+        <div className="card" style={{ padding: 'clamp(var(--space-5), 5vw, var(--space-8))' }}>
           <StepIndicator current={step} total={3} />
 
           {step === 0 && (
             <div className="animate-fade-up">
               <h2 style={{ fontSize: 'var(--text-xl)', marginBottom: 'var(--space-2)' }}>What do you want to learn?</h2>
               <p style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--space-6)', fontSize: 'var(--text-sm)' }}>Choose your primary learning goal.</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-3)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 'var(--space-3)' }}>
                 {goals.map(goal => (
                   <button key={goal} onClick={() => setForm({ ...form, learningGoal: goal })}
                     style={{

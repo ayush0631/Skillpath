@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 
 const CTABanner = () => (
-  <section style={{ padding: 'var(--space-20) 0' }}>
+  <section style={{ padding: 'clamp(var(--space-10), 8vw, var(--space-20)) 0' }}>
     <div className="container">
       <div style={{
         background: 'linear-gradient(135deg, rgba(108,99,255,0.2) 0%, rgba(0,212,170,0.1) 100%)',
         border: '1px solid rgba(108,99,255,0.3)',
         borderRadius: 'var(--radius-xl)',
-        padding: 'var(--space-16)',
+        padding: 'clamp(var(--space-8), 6vw, var(--space-16))',
         textAlign: 'center',
         position: 'relative', overflow: 'hidden',
       }}>

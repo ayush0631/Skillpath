@@ -58,7 +58,7 @@ const DashboardPage = () => {
           {/* Progress ring card */}
           <div className="card">
             <h3 style={{ marginBottom: 'var(--space-6)' }}>Overall Progress</h3>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-6)', flexWrap: 'wrap' }}>
               <ProgressRing value={pct} size={140} />
               <div>
                 <p style={{ marginBottom: 'var(--space-2)', fontSize: 'var(--text-sm)' }}>You've completed <strong style={{ color: 'var(--color-accent)' }}>{completed} topics</strong> out of {total}.</p>
@@ -98,7 +98,7 @@ const DashboardPage = () => {
         {/* Roadmap preview */}
         {roadmap?.steps && (
           <div className="card">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-5)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-5)', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
               <h3>Your Roadmap — Next Steps</h3>
               <Link to="/roadmap"><button className="btn btn--ghost btn--sm">View All <FiArrowRight /></button></Link>
             </div>
