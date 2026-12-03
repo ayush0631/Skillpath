@@ -20,7 +20,7 @@ const adminLinks = [
   { to: '/admin/users', icon: <FiUsers />, label: 'Users' },
 ]
 
-const Sidebar = () => {
+const Sidebar = ({ open = false, onClose }) => {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -31,9 +31,9 @@ const Sidebar = () => {
   }
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${open ? 'open' : ''}`}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-8)' }}>
-        <NavLink to="/" className="sidebar__logo" style={{ marginBottom: 0 }}>
+        <NavLink onClick={onclose} to="/" className="sidebar__logo" style={{ marginBottom: 0 }}>
           <FiZap className="sidebar__logo-icon" />
           <span>SkillPath <span className="gradient-text">AI</span></span>
         </NavLink>
@@ -43,7 +43,7 @@ const Sidebar = () => {
       <nav className="sidebar__nav">
         <span className="sidebar__section-label">Navigation</span>
         {navLinks.map(({ to, icon, label }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `sidebar__link ${isActive ? 'active' : ''}`}>
+          <NavLink onClick={onclose} key={to} to={to} className={({ isActive }) => `sidebar__link ${isActive ? 'active' : ''}`}>
             {icon} {label}
           </NavLink>
         ))}
@@ -52,7 +52,7 @@ const Sidebar = () => {
           <>
             <span className="sidebar__section-label">Admin</span>
             {adminLinks.map(({ to, icon, label }) => (
-              <NavLink key={to} to={to} end className={({ isActive }) => `sidebar__link ${isActive ? 'active' : ''}`}>
+              <NavLink onClick={onclose} key={to} to={to} end className={({ isActive }) => `sidebar__link ${isActive ? 'active' : ''}`}>
                 {icon} {label}
               </NavLink>
             ))}
