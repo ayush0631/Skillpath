@@ -4,7 +4,6 @@
 
 ![Status](https://img.shields.io/badge/status-in%20development-yellow)
 ![Node](https://img.shields.io/badge/node-20.19%2B%20%7C%2022.12%2B-brightgreen)
-![License](https://img.shields.io/badge/license-ISC-blue)
 
 
 ## Table of Contents
@@ -278,6 +277,9 @@ Contributions are welcome.
 4. Push the branch and open a pull request describing what changed and why
 
 
-## Author
+## Authors
 
-**Ayush Singh** · [GitHub](https://github.com/ayush0631) 
+**Ayush Singh** · [GitHub](https://github.com/ayush0631)
+**Pravesh Kumar Patel** . [GitHub](https://github.com/praveshpeter)
+**Vinit Kumar Singh** . [GitHub](https://github.com/vinitksingh-it)
+**Sanjana Kumari** . [GitHub](https://github.com/sanjanakrrai)
