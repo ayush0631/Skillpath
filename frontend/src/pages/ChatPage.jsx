@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { FiSend, FiPlus } from 'react-icons/fi'
+import ReactMarkdown from 'react-markdown'
 import DashboardLayout from '../components/layout/DashboardLayout'
 import useChat from '../hooks/useChat'
 
@@ -51,8 +52,8 @@ const ChatPage = () => {
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary-glow)', border: `2px solid ${msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-sm)', fontWeight: 700, flexShrink: 0, color: msg.role === 'user' ? '#0F0F1A' : 'var(--color-primary-light)' }}>
                   {msg.role === 'user' ? 'U' : '🤖'}
                 </div>
-                <div style={{ padding: '12px 16px', borderRadius: 'var(--radius-lg)', fontSize: 'var(--text-sm)', lineHeight: 1.7, whiteSpace: 'pre-wrap', background: msg.role === 'user' ? 'var(--color-primary)' : 'var(--color-bg-elevated)', border: `1px solid ${msg.role === 'user' ? 'transparent' : 'var(--color-border)'}`, color: msg.role === 'user' ? '#fff' : 'var(--color-text)', borderBottomRightRadius: msg.role === 'user' ? 4 : 'var(--radius-lg)', borderBottomLeftRadius: msg.role === 'assistant' ? 4 : 'var(--radius-lg)' }}>
-                  {msg.content}
+                <div className={msg.role === 'assistant' ? 'chat-markdown' : undefined} style={{ padding: '12px 16px', borderRadius: 'var(--radius-lg)', fontSize: 'var(--text-sm)', lineHeight: 1.7, whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal', minWidth: 0, background: msg.role === 'user' ? 'var(--color-primary)' : 'var(--color-bg-elevated)', border: `1px solid ${msg.role === 'user' ? 'transparent' : 'var(--color-border)'}`, color: msg.role === 'user' ? '#fff' : 'var(--color-text)', borderBottomRightRadius: msg.role === 'user' ? 4 : 'var(--radius-lg)', borderBottomLeftRadius: msg.role === 'assistant' ? 4 : 'var(--radius-lg)' }}>
+                  {msg.role === 'assistant' ? <ReactMarkdown>{msg.content}</ReactMarkdown> : msg.content}
                 </div>
               </div>
             ))}
