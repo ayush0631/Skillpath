@@ -756,3 +756,16 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
      .modal-title { font-size: var(--text-lg); }
      .quiz-option { padding: var(--space-3); font-size: var(--text-sm); }
    }
+
+/* Chat: rendered Markdown inside assistant bubbles */
+.chat-markdown > :first-child { margin-top: 0; }
+.chat-markdown > :last-child { margin-bottom: 0; }
+.chat-markdown p { margin: 0 0 var(--space-3); color: inherit; }
+.chat-markdown ul { list-style: disc; }
+.chat-markdown ol { list-style: decimal; }
+.chat-markdown ul, .chat-markdown ol { margin: 0 0 var(--space-3); padding-left: var(--space-5); }
+.chat-markdown li { margin-bottom: var(--space-1); }
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3 { font-size: var(--text-base); margin: var(--space-4) 0 var(--space-2); }
+.chat-markdown pre { background: var(--color-bg); padding: var(--space-3); border-radius: var(--radius-md); overflow-x: auto; margin: 0 0 var(--space-3); border: 1px solid var(--color-border); }
+.chat-markdown code { font-family: var(--font-mono); font-size: 0.9em; color: var(--color-accent-light); }
+.chat-markdown pre code { color: inherit; }
