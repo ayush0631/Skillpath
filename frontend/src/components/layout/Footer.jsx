@@ -29,8 +29,8 @@ const Footer = () => (
           </ul>
         </div>
         <div>
-          <h4 style={{ marginBottom: 'var(--space-4)', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>SDG 4</h4>
-          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.7 }}>Quality Education — Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all.</p>
+          <h4 style={{ marginBottom: 'var(--space-4)', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--color-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>HOW IT WORKS</h4>
+          <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.7 }}>Choose a skill you want to learn. Follow a roadmap at your own pace and put each topic into practice with a project.</p>
         </div>
       </div>
       <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 'var(--space-6)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
