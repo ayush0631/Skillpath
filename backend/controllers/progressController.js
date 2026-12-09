@@ -26,52 +26,51 @@ export const getProgressByRoadmap = async (req, res) => {
   }
 };
 
-// @desc    Mark a step as complete/incomplete. Accepts an optional roadmapId so
-//          progress can be tracked independently across multiple goals; falls
-//          back to the most recently active progress record if omitted.
-// @route   PUT /api/progress/step
-// @access  Private
-export const updateStepProgress = async (req, res) => {
-  const { stepNumber, completed, roadmapId } = req.body; // completed is boolean
-
-  const progress = roadmapId
-    ? await Progress.findOne({ user: req.user._id, roadmap: roadmapId })
-    : await Progress.findOne({ user: req.user._id }).sort({ updatedAt: -1 });
-
-  if (!progress) {
-    res.status(404);
-    throw new Error('Progress record not found');
-  }
-
+async function applyStepChange(progress, stepNumber, completed) {
   if (completed) {
     // Add to array if not present
     if (!progress.completedSteps.includes(stepNumber)) {
       progress.completedSteps.push(stepNumber);
+      progress.recordCompletion();
     }
   } else {
     // Remove from array
     progress.completedSteps = progress.completedSteps.filter(s => s !== stepNumber);
   }
 
-  // Check streak logic (simple daily streak)
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const lastActiveDay = new Date(progress.lastActive);
-  lastActiveDay.setHours(0, 0, 0, 0);
-
-  const diffTime = Math.abs(today - lastActiveDay);
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 1 && completed) {
-    progress.streak += 1;
-  } else if (diffDays > 1) {
-    progress.streak = completed ? 1 : 0;
-  }
-
-  progress.lastActive = new Date();
-
   await progress.updatePercent();
+  if (progress.__v === undefined) progress.$where = { __v: null };
+  progress.increment();
   await progress.save();
+}
 
-  res.json({ progress });
+// @route   PUT /api/progress/step
+// @access  Private
+export const updateStepProgress = async (req, res) => {
+  const { stepNumber, completed, roadmapId } = req.body;
+
+  let progress = roadmapId
+    ? await Progress.findOne({ user: req.user._id, roadmap: roadmapId })
+    : await Progress.findOne({ user: req.user._id }).sort({ updatedAt: -1 });
+
+  const maxAttempts = 5;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    if (!progress) {
+      res.status(404);
+      throw new Error('Progress record not found');
+    }
+
+    try {
+      await applyStepChange(progress, stepNumber, completed);
+      return res.json({ progress });
+    } catch (error) {
+      if (error.name !== 'VersionError') throw error;
+      if (attempt === maxAttempts) {
+        return res.status(409).json({
+          message: 'Progress changed during the update. Please retry.'
+        });
+      }
+      progress = await Progress.findOne({ _id: progress._id, user: req.user._id });
+    }
+  }
 };

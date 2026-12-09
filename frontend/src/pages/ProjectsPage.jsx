@@ -10,11 +10,16 @@ import toast from 'react-hot-toast'
 
 const difficultyVariant = { beginner: 'success', intermediate: 'warning', advanced: 'error' }
 
-const ProjectCard = ({ project, onSave }) => (
+const projectKey = ({ title, description }) => JSON.stringify([title, description])
+
+const ProjectCard = ({ project, onSave, status }) => (
   <div className="card card--hover" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
       <Badge variant={difficultyVariant[project.difficulty] || 'neutral'}>{project.difficulty}</Badge>
-      <button onClick={() => onSave(project)} className="btn btn--ghost btn--sm"><FiBookmark /></button>
+      <button className="btn btn--ghost btn--sm" disabled={Boolean(status)}
+        aria-label={status || 'Save project'} onClick={() => onSave(project)}>
+        <FiBookmark /> {status}
+      </button>
     </div>
     <h3 style={{ fontSize: 'var(--text-base)' }}>{project.title}</h3>
     <p style={{ fontSize: 'var(--text-sm)', flex: 1 }}>{project.description}</p>
@@ -41,6 +46,7 @@ const ProjectsPage = () => {
   const [projects, setProjects] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState('all')
+  const [bookmarks, setBookmarks] = useState({})
 
   useEffect(() => {
     setIsLoading(true)
@@ -50,11 +56,28 @@ const ProjectsPage = () => {
       .finally(() => setIsLoading(false))
   }, [activeRoadmapId])
 
+
+  useEffect(() => {
+    let active = true
+    api.get('/projects/saved').then(({ data }) => {
+      if (!active) return
+      const saved = Object.fromEntries(data.projects.map(p => [projectKey(p), 'Saved']))
+      setBookmarks(current => ({ ...current, ...saved }))
+    }).catch(() => {
+      if (active) toast.error('Could not load bookmarks')
+    })
+    return () => { active = false }
+  }, [])
+
   const handleSave = async (project) => {
+    const key = projectKey(project)
+    setBookmarks(current => ({ ...current, [key]: 'Saving…' }))
     try {
-      await api.post('/projects/save', project)
-      toast.success('Project saved!')
+      const { status } = await api.post('/projects/save', project)
+      setBookmarks(current => ({ ...current, [key]: 'Saved' }))
+      toast.success(status === 201 ? 'Project saved!' : 'Already saved')
     } catch {
+      setBookmarks(current => ({ ...current, [key]: undefined }))
       toast.error('Could not save project')
     }
   }
@@ -86,7 +109,9 @@ const ProjectsPage = () => {
           </div>
         ) : (
           <div className="grid-3">
-            {filtered.map((p, i) => <ProjectCard key={i} project={p} onSave={handleSave} />)}
+            {filtered.map((p, i) => (
+              <ProjectCard key={i} project={p} onSave={handleSave} status={bookmarks[projectKey(p)]} />
+            ))}
           </div>
         )}
       </div>

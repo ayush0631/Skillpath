@@ -40,22 +40,40 @@ export const getRecommendations = async (req, res) => {
 export const saveProject = async (req, res) => {
   const { title, description, difficulty, techStack, estimatedTime } = req.body;
 
-  const project = await SavedProject.create({
-    user: req.user._id,
-    title,
-    description,
-    difficulty,
-    techStack,
-    estimatedTime
-  });
+  const user = req.user._id;
+  const project = new SavedProject({ user, title, description, difficulty, techStack, estimatedTime });
+  await project.validate();
 
-  res.status(201).json({ project });
+  const identity = { user, title: project.title, description: project.description };
+  project.bookmarkKey = JSON.stringify([String(user), project.title, project.description]);
+  await SavedProject.init();
+
+  // Reuse bookmarks created before bookmarkKey was introduced, too.
+  const existing = await SavedProject.findOne(identity).sort({ _id: 1 });
+  if (existing) return res.json({ project: existing });
+
+  try {
+    await project.save();
+  } catch (error) {
+    if (error.code !== 11000 || !error.keyPattern?.bookmarkKey) throw error;
+    const saved = await SavedProject.findOne(identity).sort({ _id: 1 });
+    if (!saved) throw error;
+    return res.json({ project: saved });
+  }
+  res.status(201).json({ project: project.toObject({ useProjection: true }) });
 };
 
 // @desc    Get user's saved projects
 // @route   GET /api/projects/saved
 // @access  Private
 export const getSavedProjects = async (req, res) => {
-  const projects = await SavedProject.find({ user: req.user._id });
+  const saved = await SavedProject.find({ user: req.user._id }).sort({ _id: 1 });
+  const seen = new Set();
+  const projects = saved.filter(({ title, description }) => {
+    const key = JSON.stringify([title, description]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   res.json({ projects });
 };

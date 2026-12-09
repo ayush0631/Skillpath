@@ -70,7 +70,9 @@ export const updateResource = async (req, res) => {
     resource.url = req.body.url || resource.url;
     resource.type = req.body.type || resource.type;
     resource.topic = req.body.topic || resource.topic;
-    resource.description = req.body.description || resource.description;
+    if (typeof req.body.description === 'string') {
+      resource.description = req.body.description;
+    }
     resource.tags = req.body.tags || resource.tags;
     
     const updatedResource = await resource.save();
