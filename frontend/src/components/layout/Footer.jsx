@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FiZap, FiGithub, FiTwitter } from 'react-icons/fi'
+import { FiGithub, FiTwitter } from 'react-icons/fi'
 
 const Footer = () => (
   <footer style={{
@@ -11,7 +11,7 @@ const Footer = () => (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-10)', marginBottom: 'var(--space-10)' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 'var(--text-xl)', marginBottom: 'var(--space-3)' }}>
-            <FiZap style={{ color: 'var(--color-primary)' }} />
+            <img src="/logo-3.svg" alt="logo" width={32} height={32} />
             <span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <p style={{ fontSize: 'var(--text-sm)' }}>AI-powered personalized learning for every student.</p>

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { FiZap } from 'react-icons/fi'
 import api from '../utils/axios'
 import InputField from '../components/ui/InputField'
 import Button from '../components/ui/Button'
@@ -37,7 +36,7 @@ const ResetPasswordPage = () => {
       <div className="auth-card animate-fade-up">
         <div className="auth-card__header">
           <div className="auth-card__logo">
-            <FiZap /><span>SkillPath <span className="gradient-text">AI</span></span>
+            <img src="/logo-3.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <h2 className="auth-card__title">Reset Password</h2>
           <p className="auth-card__subtitle">Choose a new password for your account</p>

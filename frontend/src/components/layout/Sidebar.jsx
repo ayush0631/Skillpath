@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { FiZap, FiHome, FiMap, FiMessageSquare, FiFolder, FiBookOpen, FiUser, FiUsers, FiDatabase, FiLogOut, FiShield } from 'react-icons/fi'
+import { FiHome, FiMap, FiMessageSquare, FiFolder, FiBookOpen, FiUser, FiUsers, FiDatabase, FiLogOut, FiShield } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 import Avatar from '../ui/Avatar'
 import toast from 'react-hot-toast'
@@ -34,7 +34,7 @@ const Sidebar = ({ open = false, onClose }) => {
     <aside className={`sidebar ${open ? 'open' : ''}`}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-8)' }}>
         <NavLink onClick={onclose} to="/" className="sidebar__logo" style={{ marginBottom: 0 }}>
-          <FiZap className="sidebar__logo-icon" />
+          <img src="/logo-3.svg" alt="logo" width={32} height={32} />
           <span>SkillPath <span className="gradient-text">AI</span></span>
         </NavLink>
         <ThemeToggle />

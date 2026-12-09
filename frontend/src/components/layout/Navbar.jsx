@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import { FiZap, FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiX } from 'react-icons/fi'
 import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import Button from '../ui/Button'
@@ -12,7 +12,7 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${menuOpen ? 'navbar--open' : ''}`}>
       <Link to="/" className="navbar__logo">
-        <FiZap className="navbar__logo-icon" />
+        <img src="/logo-3.svg" alt="logo" width={32} height={32} />
         <span>SkillPath <span className="gradient-text">AI</span></span>
       </Link>
 

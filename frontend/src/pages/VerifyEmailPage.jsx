@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { FiZap } from 'react-icons/fi'
 import api from '../utils/axios'
 
 const VerifyEmailPage = () => {
@@ -22,7 +21,7 @@ const VerifyEmailPage = () => {
       <div className="auth-card animate-fade-up">
         <div className="auth-card__header">
           <div className="auth-card__logo">
-            <FiZap /><span>SkillPath <span className="gradient-text">AI</span></span>
+            <img src="/logo-3.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <h2 className="auth-card__title">Email Verification</h2>
           {status === 'loading' && <div className="spinner" style={{ margin: '16px auto' }} />}
