@@ -21,7 +21,7 @@ const VerifyEmailPage = () => {
       <div className="auth-card animate-fade-up">
         <div className="auth-card__header">
           <div className="auth-card__logo">
-            <img src="/logo-3.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
+            <img src="/logo.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <h2 className="auth-card__title">Email Verification</h2>
           {status === 'loading' && <div className="spinner" style={{ margin: '16px auto' }} />}

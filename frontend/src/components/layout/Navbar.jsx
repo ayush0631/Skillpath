@@ -12,7 +12,7 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${menuOpen ? 'navbar--open' : ''}`}>
       <Link to="/" className="navbar__logo">
-        <img src="/logo-3.svg" alt="logo" width={32} height={32} />
+        <img src="/logo.svg" alt="logo" width={32} height={32} />
         <span>SkillPath <span className="gradient-text">AI</span></span>
       </Link>
 

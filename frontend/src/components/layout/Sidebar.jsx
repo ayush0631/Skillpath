@@ -34,7 +34,7 @@ const Sidebar = ({ open = false, onClose }) => {
     <aside className={`sidebar ${open ? 'open' : ''}`}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-8)' }}>
         <NavLink onClick={onclose} to="/" className="sidebar__logo" style={{ marginBottom: 0 }}>
-          <img src="/logo-3.svg" alt="logo" width={32} height={32} />
+          <img src="/logo.svg" alt="logo" width={32} height={32} />
           <span>SkillPath <span className="gradient-text">AI</span></span>
         </NavLink>
         <ThemeToggle />

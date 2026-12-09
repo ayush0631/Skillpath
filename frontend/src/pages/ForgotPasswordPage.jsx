@@ -29,7 +29,7 @@ const ForgotPasswordPage = () => {
       <div className="auth-card animate-fade-up">
         <div className="auth-card__header">
           <div className="auth-card__logo">
-            <img src="/logo-3.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
+            <img src="/logo.svg" alt="logo" width={32} height={32} /><span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <h2 className="auth-card__title">Forgot Password</h2>
           <p className="auth-card__subtitle">

@@ -73,7 +73,7 @@ const OnboardingPage = () => {
       <div style={{ width: '100%', maxWidth: 640 }}>
         <div style={{ textAlign: 'center', marginBottom: 'var(--space-8)' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 'var(--text-xl)', marginBottom: 'var(--space-4)' }}>
-            <img src="/logo-3.svg" alt="logo" width={32} height={32} />
+            <img src="/logo.svg" alt="logo" width={32} height={32} />
             <span>SkillPath <span className="gradient-text">AI</span></span>
           </div>
           <h1 style={{ fontSize: 'var(--text-3xl)', marginBottom: 'var(--space-2)' }}>Let's Build Your Learning Path</h1>

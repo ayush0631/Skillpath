@@ -23,7 +23,7 @@ const DashboardLayout = ({ children }) => {
             aria-label="Open menu" aria-expanded={sidebarOpen}>
             <FiMenu />
           </button>
-          <span className="mobile-topbar__brand"><img src="/logo-3.svg" alt="logo" width={32} height={32} /> SkillPath <span className="gradient-text">AI</span></span>
+          <span className="mobile-topbar__brand"><img src="/logo.svg" alt="logo" width={32} height={32} /> SkillPath <span className="gradient-text">AI</span></span>
         </div>
         <GoalSwitcher />
         {children}
