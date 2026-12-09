@@ -7,12 +7,9 @@ const AboutPage = () => (
     <main>
       <section style={{ padding: 'var(--space-20) 0', background: 'radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.1) 0%, transparent 60%)' }}>
         <div className="container" style={{ maxWidth: 800, textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', background: 'rgba(0,212,170,0.1)', borderRadius: 'var(--radius-full)', marginBottom: 'var(--space-6)', border: '1px solid rgba(0,212,170,0.3)' }}>
-            <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--color-accent)' }}>🌍 UN Sustainable Development Goal #4</span>
-          </div>
           <h1 style={{ marginBottom: 'var(--space-6)' }}>About <span className="gradient-text">SkillPath AI</span></h1>
           <p style={{ fontSize: 'var(--text-lg)', lineHeight: 1.8, marginBottom: 'var(--space-8)' }}>
-            SkillPath AI was built to solve a real problem: millions of students want to learn technology skills, but have no structured, personalized guidance. We bridge that gap using AI.
+            When you start learning a technical skill, it can be hard to decide what to study next. SkillPath AI turns your learning goal into a roadmap and gives you a place to practice each topic.
           </p>
         </div>
       </section>
@@ -21,21 +18,21 @@ const AboutPage = () => (
         <div className="container" style={{ maxWidth: 900 }}>
           <div className="grid-2" style={{ alignItems: 'start' }}>
             <div>
-              <h2 style={{ marginBottom: 'var(--space-4)' }}>Our Mission</h2>
-              <p style={{ lineHeight: 1.9, marginBottom: 'var(--space-6)' }}>
-                We believe every student deserves access to quality, personalized education — regardless of their background or financial situation. SkillPath AI acts as an AI mentor that adapts to each learner's unique goals and pace.
-              </p>
-              <h2 style={{ marginBottom: 'var(--space-4)' }}>SDG 4 Alignment</h2>
-              <p style={{ lineHeight: 1.9 }}>
-                Our platform directly supports <strong style={{ color: 'var(--color-accent)' }}>UN SDG 4 — Quality Education</strong>: ensuring inclusive and equitable quality education and promoting lifelong learning opportunities for all. We focus specifically on Target 4.4 (digital and employable skills) and Target 4.b (expanding access to learning opportunities).
-              </p>
+              <h2 style={{ marginBottom: 'var(--space-4)' }}>Build your roadmap</h2>
+                <p style={{ lineHeight: 1.9, marginBottom: 'var(--space-6)' }}>
+                  Choose a goal, your current level, and the time you can study each week. For example, a beginner with five hours a week can choose Web Development and get a roadmap broken into topics to work through in order.
+                </p>
+                <h2 style={{ marginBottom: 'var(--space-4)' }}>Track each goal separately</h2>
+                <p style={{ lineHeight: 1.9 }}>
+                  Each goal has its own roadmap. Mark a topic complete when you finish it, then check your dashboard to see how far you have come. You can switch goals and pick up each one where you left off.
+                </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
               {[
-                { emoji: '🎯', title: 'Personalized', desc: 'Every student gets a unique roadmap built for their goal and current level.' },
-                { emoji: '🤖', title: 'AI-Powered', desc: 'Groq LLaMA3 AI generates roadmaps, answers doubts, and recommends projects.' },
-                { emoji: '📈', title: 'Progress-Driven', desc: 'Visual tracking keeps learners motivated and accountable.' },
-                { emoji: '🆓', title: 'Free & Open', desc: 'Core features are free. Education should not have a paywall.' },
+                { emoji: '📖', title: 'Lessons and quizzes', desc: 'Open a lesson from a roadmap step, then take its quiz to check what you understood.' },
+                { emoji: '💬', title: 'AI chat', desc: 'Ask for another explanation or a worked example when a concept feels unclear.' },
+                { emoji: '📚', title: 'Learning resources', desc: 'Search by topic and filter for articles, videos, courses, or documentation.' },
+                { emoji: '🛠️', title: 'Project ideas', desc: 'Explore projects for your goal and experience level. Bookmark the ones you want to try.' },
               ].map(({ emoji, title, desc }) => (
                 <div key={title} className="card" style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'flex-start' }}>
                   <span style={{ fontSize: '1.5rem' }}>{emoji}</span>
