@@ -1,6 +1,8 @@
 # SkillPath AI
 
 > An AI-powered learning platform that turns a learning goal into a personalised roadmap, then teaches, quizzes and mentors you through every step.
+>
+> [Open SkillPath AI](https://skillpathai-gold.vercel.app)
 
 ![Status](https://img.shields.io/badge/status-in%20development-yellow)
 ![Node](https://img.shields.io/badge/node-20.19%2B%20%7C%2022.12%2B-brightgreen)
@@ -50,7 +52,7 @@
 | Backend | Node.js, Express 4, Mongoose 9, JSON Web Tokens, bcryptjs, Helmet, express-rate-limit, CORS, Morgan, Nodemailer |
 | Database | MongoDB |
 | AI | [Groq](https://console.groq.com) API (model set with `GROQ_MODEL`, default `openai/gpt-oss-120b`) |
-| Hosting (suggested) | Vercel (frontend), Render (backend), MongoDB Atlas (database) |
+| Hosting | Vercel (frontend), Render (backend), MongoDB Atlas (database) |
 
 ## Project Structure
 
@@ -161,7 +163,7 @@ Open `http://<your-computer-ip>:5173` on the phone (same network). Leave `VITE_A
 | `GROQ_API_KEY` | For AI features | Groq API key |
 | `GROQ_MODEL` | No | Groq model name (default `openai/gpt-oss-120b`) |
 | `SMTP_HOST` | For email | SMTP server host |
-| `SMTP_PORT` | For email | `587` (STARTTLS) or `465` (TLS) |
+| `SMTP_PORT` | For email | SkillPath uses Brevo SMTP on port `2525` for verification and password-reset emails. |
 | `SMTP_USER` | For email | SMTP username |
 | `SMTP_PASS` | For email | SMTP password or key |
 | `EMAIL_FROM` | For email | Sender, e.g. `"SkillPath AI <no-reply@yourdomain.com>"`. Must be a sender verified with your email provider |
