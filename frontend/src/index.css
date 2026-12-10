@@ -711,6 +711,22 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
      display: flex;
      flex-direction: column;
    }
+   .chat-history-select {
+      max-width: min(18rem, 70vw);
+      min-width: 0;
+      cursor: pointer;
+      text-overflow: ellipsis;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] .chat-history-select {
+      color-scheme: light;
+    }
+
+    .chat-history-select:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
    .chat-msg { max-width: 80%; }
    .chat-msg > div:last-child { min-width: 0; }
    
@@ -728,7 +744,7 @@ p { color: var(--color-text-secondary); line-height: 1.7; }
    
    @media (max-width: 768px) {
      /* 16px inputs stop iOS Safari from zooming the page on focus */
-     input, select, textarea, .chat-input { font-size: 16px; }
+     input, select, textarea, .chat-input, .chat-history-select { font-size: 16px; }
    
      .container { padding: 0 var(--space-4); }
      .section { padding: var(--space-12) 0; }

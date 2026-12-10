@@ -42,7 +42,7 @@ const ChatPage = () => {
             <p style={{ fontSize: 'var(--text-sm)' }}>Ask anything about your learning journey — available 24/7</p>
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-            <select aria-label="Saved conversations" value={sessionId} style={{ maxWidth: 'min(18rem, 70vw)' }}
+            <select className="btn btn--secondary btn--sm chat-history-select" aria-label="Saved conversations" value={sessionId}
               onChange={e => { setInput(''); openChat(e.target.value) }}>
               <option value="">New conversation</option>
               {sessions.map(s => <option key={s.sessionId} value={s.sessionId}>
