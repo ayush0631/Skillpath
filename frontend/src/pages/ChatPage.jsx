@@ -14,7 +14,7 @@ const TypingIndicator = () => (
 )
 
 const ChatPage = () => {
-  const { messages, isTyping, sendMessage, newChat } = useChat()
+  const { messages, sessionId, sessions, busy, error, isTyping, sendMessage, openChat } = useChat()
   const [input, setInput] = useState('')
   const bottomRef = useRef()
 
@@ -24,7 +24,7 @@ const ChatPage = () => {
 
   const handleSend = async () => {
     const text = input.trim()
-    if (!text) return
+    if (!text || busy || error) return
     setInput('')
     await sendMessage(text)
   }
@@ -41,12 +41,23 @@ const ChatPage = () => {
             <h1 style={{ fontSize: 'var(--text-2xl)', marginBottom: 4 }}>AI Doubt <span className="gradient-text">Assistant</span></h1>
             <p style={{ fontSize: 'var(--text-sm)' }}>Ask anything about your learning journey — available 24/7</p>
           </div>
-          <button className="btn btn--secondary btn--sm" onClick={newChat}><FiPlus /> New Chat</button>
+          <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+            <select aria-label="Saved conversations" value={sessionId} style={{ maxWidth: 'min(18rem, 70vw)' }}
+              onChange={e => { setInput(''); openChat(e.target.value) }}>
+              <option value="">New conversation</option>
+              {sessions.map(s => <option key={s.sessionId} value={s.sessionId}>
+                {s.title || new Date(s.updatedAt).toLocaleString()}
+              </option>)}
+            </select>
+            <button className="btn btn--secondary btn--sm" onClick={() => { setInput(''); openChat('') }}><FiPlus /> New Chat</button>
+          </div>
         </div>
 
         <div className="card" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: 0 }}>
           {/* Messages area */}
           <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+            {busy && !isTyping && <p role="status">Loading conversation…</p>}
+            {error && <div role="alert">{error} <button onClick={() => openChat()}>Reload chat</button></div>}
             {messages.map((msg, i) => (
               <div key={i} className="chat-msg" style={{ display: 'flex', gap: 'var(--space-3)', flexDirection: msg.role === 'user' ? 'row-reverse' : 'row', alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary-glow)', border: `2px solid ${msg.role === 'user' ? 'var(--color-accent)' : 'var(--color-primary)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-sm)', fontWeight: 700, flexShrink: 0, color: msg.role === 'user' ? '#0F0F1A' : 'var(--color-primary-light)' }}>
@@ -79,7 +90,7 @@ const ChatPage = () => {
               style={{ flex: 1 }}
               onInput={e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px' }}
             />
-            <button className="btn btn--primary" onClick={handleSend} disabled={!input.trim()} style={{ flexShrink: 0, height: 44 }}>
+            <button className="btn btn--primary" onClick={handleSend} disabled={busy || Boolean(error) || !input.trim()} style={{ flexShrink: 0, height: 44 }}>
               <FiSend />
             </button>
           </div>
