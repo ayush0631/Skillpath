@@ -6,7 +6,7 @@ import { chatWithAI } from '../services/aiService.js';
 // @route   POST /api/chat
 // @access  Private
 export const handleChatMessage = async (req, res) => {
-  const { message, sessionId } = req.body;
+  const { message, sessionId, newSessionId } = req.body;
 
   if (!message) {
     res.status(400);
@@ -17,7 +17,12 @@ export const handleChatMessage = async (req, res) => {
   let activeSessionId = sessionId;
 
   if (!activeSessionId) {
-    activeSessionId = crypto.randomUUID();
+    if (newSessionId !== undefined && (typeof newSessionId !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(newSessionId))) {
+      res.status(400);
+      throw new Error('Invalid new chat ID');
+    }
+    activeSessionId = newSessionId ?? crypto.randomUUID();
     chatSession = await ChatHistory.create({
       user: req.user._id,
       sessionId: activeSessionId,
@@ -55,9 +60,14 @@ export const handleChatMessage = async (req, res) => {
 export const getChatHistory = async (req, res) => {
   const sessions = await ChatHistory.find({ user: req.user._id })
     .select('sessionId updatedAt')
-    .sort({ updatedAt: -1 });
+    .slice('messages', 2)
+    .sort({ updatedAt: -1 })
+    .lean();
 
-  res.json({ sessions });
+  res.json({ sessions: sessions.map(({ _id, sessionId, updatedAt, messages }) => ({
+    _id, sessionId, updatedAt,
+    title: messages?.find(m => m.role === 'user')?.content.slice(0, 64)
+  })) });
 };
 
 // @desc    Get specific chat session
