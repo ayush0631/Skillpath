@@ -4,8 +4,8 @@ const roadmapStepSchema = new mongoose.Schema({
   stepNumber: { type: Number, required: true },
   title: { type: String, required: true },
   description: { type: String, required: true },
-  duration: { type: String, required: true }, // e.g. "2 weeks"
-  resources: [String] // Optional keywords or links
+  duration: { type: String, required: true },
+  resources: [String]
 });
 
 const roadmapSchema = new mongoose.Schema(

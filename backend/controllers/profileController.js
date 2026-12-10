@@ -10,8 +10,6 @@ import { generateRoadmapWithAI } from '../services/aiService.js';
 export const createProfile = async (req, res) => {
   const { learningGoal, currentLevel, weeklyHours } = req.body;
 
-  // 1. Always create a new Profile so a user can hold multiple learning goals
-  //    at once (one profile per goal), instead of overwriting the existing one.
   const profile = await Profile.create({
     user: req.user._id,
     learningGoal,
@@ -19,17 +17,14 @@ export const createProfile = async (req, res) => {
     weeklyHours
   });
 
-  // 2. Generate a roadmap via AI for this specific goal
   const roadmapData = await generateRoadmapWithAI(learningGoal, currentLevel, weeklyHours);
 
-  // 3. Always create a new Roadmap tied to this profile/goal
   const roadmap = await Roadmap.create({
     user: req.user._id,
     profile: profile._id,
     ...roadmapData
   });
 
-  // 4. Create a fresh Progress record tied to this specific roadmap
   const progress = await Progress.create({
     user: req.user._id,
     roadmap: roadmap._id,

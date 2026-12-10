@@ -36,15 +36,11 @@ export const handleChatMessage = async (req, res) => {
     }
   }
 
-  // Add user message
   chatSession.messages.push({ role: 'user', content: message });
   
-  // Call AI Service
-  // We send the last 10 messages for context
   const contextMessages = chatSession.messages.slice(-10).map(m => ({ role: m.role, content: m.content }));
   const aiReplyContent = await chatWithAI(contextMessages);
 
-  // Add AI response
   chatSession.messages.push({ role: 'assistant', content: aiReplyContent });
   await chatSession.save();
 

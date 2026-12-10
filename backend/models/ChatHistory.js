@@ -9,7 +9,7 @@ const messageSchema = new mongoose.Schema({
 const chatHistorySchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    sessionId: { type: String, required: true, unique: true }, // E.g. a UUID or combination
+    sessionId: { type: String, required: true, unique: true },
     messages: [messageSchema]
   },
   { timestamps: true }

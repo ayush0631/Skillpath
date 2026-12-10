@@ -145,7 +145,6 @@ export const forgotPassword = async (req, res) => {
 
   const user = await User.findOne({ email: normalizeEmail(email) });
 
-  // Same response and timing whether or not the account exists
   res.json({ message: 'If an account with that email exists, a reset link has been sent.' });
 
   if (!user || !user.isActive) return;

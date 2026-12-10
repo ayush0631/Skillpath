@@ -28,13 +28,11 @@ export const getProgressByRoadmap = async (req, res) => {
 
 async function applyStepChange(progress, stepNumber, completed) {
   if (completed) {
-    // Add to array if not present
     if (!progress.completedSteps.includes(stepNumber)) {
       progress.completedSteps.push(stepNumber);
       progress.recordCompletion();
     }
   } else {
-    // Remove from array
     progress.completedSteps = progress.completedSteps.filter(s => s !== stepNumber);
   }
 

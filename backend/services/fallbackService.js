@@ -6,7 +6,6 @@ export const generateFallbackRoadmap = (goal, level, weeklyHours) => {
 
   let roadmapData = defaultRoadmap;
 
-  // Try to find a matching fallback roadmap
   for (const key in fallbackRoadmaps) {
     if (goalKey.includes(key) || key.includes(goalKey)) {
       if (fallbackRoadmaps[key][levelKey]) {
@@ -16,16 +15,14 @@ export const generateFallbackRoadmap = (goal, level, weeklyHours) => {
     }
   }
 
-  // Adjust duration slightly based on weekly hours
   let durationMultiplier = 1;
   if (weeklyHours < 5) durationMultiplier = 1.5;
   if (weeklyHours > 10) durationMultiplier = 0.7;
 
-  // Add step numbers
   const steps = roadmapData.steps.map((step, index) => ({
     ...step,
     stepNumber: index + 1,
-    duration: step.duration // keeping it simple for fallback
+    duration: step.duration
   }));
 
   return {

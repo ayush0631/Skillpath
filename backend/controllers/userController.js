@@ -10,7 +10,6 @@ export const updateUserProfile = async (req, res) => {
 
   if (user) {
     user.name = req.body.name || user.name;
-    // Email is typically not changeable or requires verification process
     
     const updatedUser = await user.save();
 

@@ -22,7 +22,6 @@ export const getRecommendations = async (req, res) => {
   }
 
   if (!goal) {
-    // Fall back to the most recently created profile for backward compatibility
     const profile = await Profile.findOne({ user: req.user._id }).sort({ createdAt: -1 });
     if (profile) {
       level = profile.currentLevel;
@@ -48,7 +47,6 @@ export const saveProject = async (req, res) => {
   project.bookmarkKey = JSON.stringify([String(user), project.title, project.description]);
   await SavedProject.init();
 
-  // Reuse bookmarks created before bookmarkKey was introduced, too.
   const existing = await SavedProject.findOne(identity).sort({ _id: 1 });
   if (existing) return res.json({ project: existing });
 

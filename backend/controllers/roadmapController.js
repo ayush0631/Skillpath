@@ -68,7 +68,6 @@ export const regenerateRoadmap = async (req, res) => {
     roadmap = await Roadmap.create({ user: req.user._id, ...roadmapData });
   }
 
-  // Reset progress for this specific roadmap
   let progress = await Progress.findOne({ user: req.user._id, roadmap: roadmap._id });
   if (progress) {
     progress.completedSteps = [];

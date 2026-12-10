@@ -8,26 +8,22 @@ const errorHandler = (err, req, res, next) => {
   let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   let message = err.message;
 
-  // Handle Mongoose bad ObjectId
   if (err.name === 'CastError' && err.kind === 'ObjectId') {
     message = 'Resource not found';
     statusCode = 404;
   }
 
-  // Handle Mongoose schema validation errors
   if (err.name === 'ValidationError' && err.errors) {
     message = Object.values(err.errors).map((e) => e.message).join(', ');
     statusCode = 400;
   }
 
-  // Handle MongoDB duplicate key errors
   if (err.code === 11000) {
     const field = Object.keys(err.keyValue || {})[0] || 'value';
     message = `${field} already exists`;
     statusCode = 400;
   }
 
-  // Handle JWT errors
   if (['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'].includes(err.name)) {
     message = 'Not authorized, token failed';
     statusCode = 401;
